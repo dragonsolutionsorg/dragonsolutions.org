@@ -103,23 +103,51 @@
     .btn-red { background: var(--red); color: #fff; }
     .btn-red:hover { background: var(--red-hover); }
     .btn-outline {
-      background: transparent;
+      background: rgba(11, 12, 16, 0.55);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     .btn-outline:hover { background: var(--surface); }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-wa:hover { background: var(--wa-hover); }
 
-    /* Hero */
+    /* Full-width Hero */
     .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 84px 24px 64px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      display: flex;
       align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(11, 12, 16, 0.94) 0%,
+        rgba(11, 12, 16, 0.78) 52%,
+        rgba(11, 12, 16, 0.35) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 84px 24px;
     }
     .eyebrow {
       color: var(--red);
@@ -134,12 +162,13 @@
       line-height: 1.1;
       margin-bottom: 18px;
       font-weight: 800;
+      max-width: 640px;
     }
     .hero p {
-      color: var(--muted);
+      color: #e5e7eb;
       font-size: 1.05rem;
       margin-bottom: 28px;
-      max-width: 560px;
+      max-width: 580px;
     }
     .hero-actions {
       display: flex;
@@ -151,29 +180,18 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      max-width: 720px;
     }
     .pill {
       font-size: 0.8rem;
-      color: #d1d5db;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      color: #f3f4f6;
+      background: rgba(20, 22, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 6px 12px;
       border-radius: 999px;
       text-decoration: none;
     }
     .pill:hover { border-color: var(--red); }
-    .hero-media {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .hero-media img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-    }
 
     /* Sections */
     section {
@@ -337,10 +355,18 @@
     .footer-links a:hover { color: var(--red); }
 
     @media (max-width: 860px) {
-      .hero, .inquiry-box { grid-template-columns: 1fr; }
+      .inquiry-box { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       nav a:not(.btn) { display: none; }
       .brand img { height: 38px; }
+      .hero { min-height: 460px; }
+      .hero-overlay {
+        background: linear-gradient(
+          180deg,
+          rgba(11, 12, 16, 0.88) 0%,
+          rgba(11, 12, 16, 0.94) 100%
+        );
+      }
     }
   </style>
 </head>
@@ -366,7 +392,9 @@
 
   <main>
     <div class="hero">
-      <div>
+      <img class="hero-bg" src="images/digital-printers.jpg" alt="Large Format Digital Printer" />
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
         <div class="eyebrow">Industrial Equipment Supplier</div>
         <h1>Power Your Print Business</h1>
         <p>
@@ -386,9 +414,6 @@
           <a href="#products" class="pill">Ink &amp; Materials</a>
           <a href="#products" class="pill">Maintenance &amp; Repair</a>
         </div>
-      </div>
-      <div class="hero-media">
-        <img src="images/digital-printers.jpg" alt="Large Format Digital Printer" />
       </div>
     </div>
 
@@ -553,8 +578,8 @@
         return;
       }
       const msg =
-        `Hello Dragon Solutions,
-` +
+        "Hello Dragon Solutions,
+" +
         `Name: ${d.name}
 ` +
         `Company: ${d.company}
@@ -601,15 +626,15 @@
       } catch (err) {
         const subject = `Direct Inquiry: ${d.catalogue} - ${d.name}`;
         const body =
-          `Name: ${d.name}
-` +
-          `Company: ${d.company}
-` +
-          `Catalogue: ${d.catalogue}
+          "Name: " + d.name + "
+" +
+          "Company: " + d.company + "
+" +
+          "Catalogue: " + d.catalogue + "
 
-` +
-          `Description:
-${d.description}`;
+" +
+          "Description:
+" + d.description;
         window.location.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         status.style.color = "#fbbf24";
         status.textContent = "Opened your email app to send the message.";
