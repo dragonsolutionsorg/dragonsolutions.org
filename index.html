@@ -1,281 +1,621 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dragon Solutions — Large Format Equipment Supplier</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>Dragon Solutions — Machinery &amp; Printing Supplies</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #14161c;
+      --surface-hover: #1c1f27;
+      --border: #262a35;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --red: #d62828;
+      --red-hover: #b71c1c;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 12, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      height: 46px;
+      max-height: 54px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+    .brand-text span {
+      font-size: 0.68rem;
+      color: var(--red);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--surface); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-hover); }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 84px 24px 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      color: var(--red);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-size: 0.8rem;
+      color: #d1d5db;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .pill:hover { border-color: var(--red); }
+    .hero-media {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .section-head {
+      margin-bottom: 32px;
+    }
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0f1116;
+      display: block;
+    }
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .card-link {
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Direct Inquiry */
+    .inquiry-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+    }
+    .inquiry-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    .inquiry-info p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .contact-item {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .contact-item strong { color: var(--text); }
+    .contact-item a { color: var(--red); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.85rem;
+      color: #d1d5db;
+      font-weight: 500;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .form-status {
+      grid-column: 1 / -1;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      min-height: 20px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+    .footer-links {
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--red); }
+
+    @media (max-width: 860px) {
+      .hero, .inquiry-box { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+      .brand img { height: 38px; }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="logo">
-        <span class="logo-dragon">Dragon</span> <span class="logo-solutions">Solutions</span>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <img src="images/logo.png" alt="Dragon Solutions Logo" />
+        <div class="brand-text">
+          <strong>Dragon Solutions</strong>
+          <span>Machinery &amp; Printing Supplies</span>
+        </div>
       </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#categories" data-i18n="nav_products">Products</a>
-        <a href="#why-us" data-i18n="nav_about">About</a>
-        <a href="#quote" data-i18n="nav_contact">Contact</a>
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">AR</button>
-        <a href="#quote" class="btn btn-primary btn-sm" data-i18n="nav_quote">Request a Quote &rarr;</a>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#inquiry">Direct Inquiry</a>
+        <a href="https://www.instagram.com/dragonsolutionslb/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#inquiry" class="btn btn-red">Request a Quote</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Full-Bleed Hero -->
-    <section class="hero" style="background-image: linear-gradient(90deg, rgba(16,17,20,0.92) 0%, rgba(16,17,20,0.68) 55%, rgba(16,17,20,0.35) 100%), url('assets/hero-printer.jpg');">
-      <div class="container hero-content">
-        <p class="eyebrow" data-i18n="hero_eyebrow">LARGE FORMAT EQUIPMENT SUPPLIER</p>
-        <h1 data-i18n="hero_title">Power Your Print Business</h1>
-        <p class="hero-sub" data-i18n="hero_sub">
-          Industrial-grade digital printers, plotters, CO2 lasers, CNC routers,
-          and materials &mdash; supplied across the region.
+  <main>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Industrial Equipment Supplier</div>
+        <h1>Power Your Print Business</h1>
+        <p>
+          Large-format digital printers, plotters, CO2 lasers, CNC routers, print heads,
+          inks &amp; printing materials — plus technical maintenance and electronic board repair.
         </p>
         <div class="hero-actions">
-          <a href="#categories" class="btn btn-primary" data-i18n="hero_explore">Explore Products &rarr;</a>
-          <a href="#quote" class="btn btn-glass" data-i18n="hero_quote">Request a Quote</a>
+          <a href="#products" class="btn btn-red">Explore Products &rarr;</a>
+          <a href="#inquiry" class="btn btn-outline">Direct Inquiry</a>
         </div>
-        <div class="category-chips">
-          <a href="#digital-printers" class="chip" data-i18n="cat_printers_title">Digital Printers</a>
-          <a href="#plotters" class="chip" data-i18n="cat_plotters_title">Plotters</a>
-          <a href="#co2-lasers" class="chip" data-i18n="cat_lasers_title">CO2 Lasers</a>
-          <a href="#cnc-routers" class="chip" data-i18n="cat_cnc_title">CNC Routers</a>
-          <a href="#ink-materials" class="chip" data-i18n="cat_inks_title">Ink &amp; Materials</a>
-          <a href="#spare-parts-maintenance" class="chip" data-i18n="cat_service_title">Spare Parts &amp; Maintenance</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Categories Showcase -->
-    <section id="categories" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag" data-i18n="cats_tag">EQUIPMENT CATEGORIES</span>
-          <h2 data-i18n="cats_heading">Industrial Machines. Professional Results.</h2>
-        </div>
-
-        <div class="media-grid">
-          <a href="#quote" id="digital-printers" class="media-card" style="background-image: url('assets/cat-printers.jpg');">
-            <div class="media-overlay">
-              <div>
-                <h3 data-i18n="cat_printers_title">Digital Printers</h3>
-                <p data-i18n="cat_printers_desc">High-speed wide-format inkjet printers for banners, signage, and display graphics.</p>
-              </div>
-              <span class="arrow-badge">&rarr;</span>
-            </div>
-          </a>
-
-          <a href="#quote" id="plotters" class="media-card" style="background-image: url('assets/cat-plotters.jpg');">
-            <div class="media-overlay">
-              <div>
-                <h3 data-i18n="cat_plotters_title">Plotters</h3>
-                <p data-i18n="cat_plotters_desc">Precision vinyl cutters and cutting plotters for sign-making and vehicle wraps.</p>
-              </div>
-              <span class="arrow-badge">&rarr;</span>
-            </div>
-          </a>
-
-          <a href="#quote" id="co2-lasers" class="media-card" style="background-image: url('assets/cat-lasers.jpg');">
-            <div class="media-overlay">
-              <div>
-                <h3 data-i18n="cat_lasers_title">CO2 Lasers</h3>
-                <p data-i18n="cat_lasers_desc">Industrial laser engravers and cutters for acrylic, wood, and mixed materials.</p>
-              </div>
-              <span class="arrow-badge">&rarr;</span>
-            </div>
-          </a>
-
-          <a href="#quote" id="cnc-routers" class="media-card" style="background-image: url('assets/cat-cnc.jpg');">
-            <div class="media-overlay">
-              <div>
-                <h3 data-i18n="cat_cnc_title">CNC Routers</h3>
-                <p data-i18n="cat_cnc_desc">Heavy-duty CNC routing machines for precision cutting of wood, aluminum, and composites.</p>
-              </div>
-              <span class="arrow-badge">&rarr;</span>
-            </div>
-          </a>
-
-          <a href="#quote" id="ink-materials" class="media-card" style="background-image: url('assets/cat-inks.jpg');">
-            <div class="media-overlay">
-              <div>
-                <h3 data-i18n="cat_inks_title">Ink &amp; Materials</h3>
-                <p data-i18n="cat_inks_desc">OEM and compatible inks, media, substrates, and consumables for all major printer brands.</p>
-              </div>
-              <span class="arrow-badge">&rarr;</span>
-            </div>
-          </a>
-
-          <a href="#quote" id="spare-parts-maintenance" class="media-card" style="background-image: url('assets/cat-cnc.jpg');">
-            <div class="media-overlay">
-              <div>
-                <h3 data-i18n="cat_service_title">Spare Parts &amp; Maintenance</h3>
-                <p data-i18n="cat_service_desc">Full repair services for all printing machines, electronic boards, and complete maintenance spare parts.</p>
-              </div>
-              <span class="arrow-badge">&rarr;</span>
-            </div>
-          </a>
+        <div class="pills">
+          <a href="#products" class="pill">Digital Printers</a>
+          <a href="#products" class="pill">Plotters</a>
+          <a href="#products" class="pill">CO2 Lasers</a>
+          <a href="#products" class="pill">CNC Routers</a>
+          <a href="#products" class="pill">Print Heads</a>
+          <a href="#products" class="pill">Ink &amp; Materials</a>
+          <a href="#products" class="pill">Maintenance &amp; Repair</a>
         </div>
       </div>
-    </section>
+      <div class="hero-media">
+        <img src="images/digital-printers.jpg" alt="Large Format Digital Printer" />
+      </div>
+    </div>
 
-    <!-- Why Dragon Solutions -->
-    <section id="why-us" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag" data-i18n="why_tag">WHY DRAGON SOLUTIONS</span>
-          <h2 data-i18n="why_heading">Built for Print Professionals.</h2>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-number">15+</div>
-            <div class="stat-title" data-i18n="stat1_title">Years of Regional Expertise</div>
-            <p data-i18n="stat1_desc">Deep knowledge of the print and advertising market, with proven solutions for every scale of operation.</p>
+    <section id="products">
+      <div class="section-head">
+        <h2>Industrial Machines &amp; Supplies</h2>
+        <p>Complete hardware, consumables, spare parts, and board-level repair services.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <img src="images/digital-printers.jpg" alt="Digital Printers" />
+          <div class="card-body">
+            <h3>Digital Printers</h3>
+            <p>High-resolution wide-format UV, eco-solvent, solvent, and sublimation printers for banners and signage.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Digital Printers')">Request specs &rarr;</a>
           </div>
-          <div class="stat-box">
-            <div class="stat-number">500+</div>
-            <div class="stat-title" data-i18n="stat2_title">Machines Deployed</div>
-            <p data-i18n="stat2_desc">From single-operator print shops to large-scale production facilities &mdash; we've equipped them all.</p>
+        </article>
+
+        <article class="card">
+          <img src="images/plotters.jpg" alt="Plotters" />
+          <div class="card-body">
+            <h3>Plotters</h3>
+            <p>Precision vinyl cutting plotters for sign-making, stickers, and vehicle graphics.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Plotters')">Request specs &rarr;</a>
           </div>
-          <div class="stat-box">
-            <div class="stat-number" data-i18n="stat3_num">Full</div>
-            <div class="stat-title" data-i18n="stat3_title">After-Sales Support</div>
-            <p data-i18n="stat3_desc">Installation, training, maintenance, and spare parts. We stand behind every machine we supply.</p>
+        </article>
+
+        <article class="card">
+          <img src="images/co2-lasers.jpg" alt="CO2 Lasers" />
+          <div class="card-body">
+            <h3>CO2 Lasers</h3>
+            <p>Industrial CO2 laser cutting and engraving machines for acrylic, wood, stamps, and mixed materials.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('CO2 Lasers')">Request specs &rarr;</a>
           </div>
-        </div>
+        </article>
+
+        <article class="card">
+          <img src="images/cnc-routers.jpg" alt="CNC Routers" />
+          <div class="card-body">
+            <h3>CNC Routers</h3>
+            <p>Heavy-duty CNC routing machines for precision cutting of wood, aluminum, and composites.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('CNC Routers')">Request specs &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/print-heads.jpg" alt="Print Heads" />
+          <div class="card-body">
+            <h3>Print Heads</h3>
+            <p>Original industrial print heads and spare assemblies for wide-format digital printing machines.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Print Heads')">Request specs &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/ink-materials.jpg" alt="Ink & Materials" />
+          <div class="card-body">
+            <h3>Ink &amp; Materials</h3>
+            <p>UV, eco-solvent, solvent, and sublimation inks alongside vinyl, flex, backlit, frontlit, mesh, and color vinyl rolls.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Ink & Materials')">Request specs &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/maintenance-repair.jpg" alt="Maintenance & Board Repair" />
+          <div class="card-body">
+            <h3>Maintenance &amp; Board Repair</h3>
+            <p>Specialized machine servicing, troubleshooting, and electronic board repair to keep your production running.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Maintenance & Board Repair')">Request service &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Brands Strip -->
-    <section id="brands" class="section brands-section">
-      <div class="container">
-        <p class="brands-label" data-i18n="brands_label">SPECIALIZED SUPPLY &mdash; INDUSTRIAL LINEUP</p>
-        <div class="brands-strip">
-          <span data-i18n="brands_chinese">All Types of Digital Chinese Printers</span>
-        </div>
-        <p class="brands-label printheads-label" data-i18n="printheads_label">SUPPORTED PRINTHEADS</p>
-        <div class="printheads-strip">
-          <span class="ph-badge">Konica</span>
-          <span class="ph-badge">Epson</span>
-          <span class="ph-badge">Ricoh</span>
-          <span class="ph-badge">Hitachi</span>
-          <span class="ph-badge">Seiko</span>
-        </div>
+    <section id="inquiry">
+      <div class="section-head">
+        <h2>Direct Inquiry</h2>
+        <p>Fill in your requirements and send specifications directly via WhatsApp or Email.</p>
       </div>
-    </section>
 
-    <!-- CTA Band -->
-    <section id="quote" class="section cta-band">
-      <div class="container cta-row">
-        <div>
-          <span class="section-tag" data-i18n="cta_tag">GET STARTED</span>
-          <h2 data-i18n="cta_heading">Ready to upgrade your equipment?</h2>
-          <p data-i18n="cta_sub">Talk to our technical team about the right machine for your production needs.</p>
+      <div class="inquiry-box">
+        <div class="inquiry-info">
+          <h3>Dragon Solutions S.A.R.L.</h3>
+          <p>Reach our sales and technical team directly for machine specs, pricing, spare parts, or repair bookings.</p>
+          <div class="contact-item"><strong>Email:</strong> <a href="mailto:Info@dragonsolutions.org">Info@dragonsolutions.org</a></div>
+          <div class="contact-item"><strong>WhatsApp:</strong> <a href="https://wa.me/9613005223" target="_blank" rel="noopener">+961 3 005 223</a></div>
+          <div class="contact-item"><strong>Instagram:</strong> <a href="https://www.instagram.com/dragonsolutionslb/" target="_blank" rel="noopener">@dragonsolutionslb</a></div>
+          <div class="contact-item"><strong>Website:</strong> dragonsolutions.org</div>
         </div>
-        <div class="cta-actions">
-          <a href="https://wa.me/9613005223?text=Hello%20Dragon%20Solutions%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="cta_wa">WhatsApp Quote &rarr;</a>
-          <a href="#categories" class="btn btn-outline" data-i18n="cta_catalog">Browse Catalog</a>
-        </div>
-      </div>
-    </section>
 
-    <!-- Quick WhatsApp Quote Form -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag" data-i18n="form_tag">DIRECT INQUIRY</span>
-          <h2 data-i18n="form_heading">Send Specs via WhatsApp</h2>
-        </div>
-        <form class="wa-form" id="waQuoteForm">
-          <input type="text" id="waName" placeholder="Your Name / Company" data-i18n-placeholder="form_name" required />
-          <select id="waCategory" required>
-            <option value="" data-i18n="form_cat_default">Select Category</option>
-            <option value="Digital Printers" data-i18n="cat_printers_title">Digital Printers</option>
-            <option value="Plotters" data-i18n="cat_plotters_title">Plotters</option>
-            <option value="CO2 Lasers" data-i18n="cat_lasers_title">CO2 Lasers</option>
-            <option value="CNC Routers" data-i18n="cat_cnc_title">CNC Routers</option>
-            <option value="Ink & Materials" data-i18n="cat_inks_title">Ink &amp; Materials</option>
-            <option value="Spare Parts & Maintenance" data-i18n="cat_service_title">Spare Parts &amp; Maintenance</option>
-          </select>
-          <input type="text" id="waDetails" placeholder="Model, print width, or material details" data-i18n-placeholder="form_details" />
-          <button type="submit" class="btn btn-primary" data-i18n="form_submit">Open WhatsApp &rarr;</button>
+        <form id="inquiryForm" class="form-grid" onsubmit="return sendEmail(event)">
+          <div class="field">
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" placeholder="Your company" />
+          </div>
+          <div class="field full">
+            <label for="catalogue">Machine / Catalogue *</label>
+            <select id="catalogue" name="catalogue" required>
+              <option value="Digital Printers">Digital Printers</option>
+              <option value="Plotters">Plotters</option>
+              <option value="CO2 Lasers">CO2 Lasers</option>
+              <option value="CNC Routers">CNC Routers</option>
+              <option value="Print Heads">Print Heads</option>
+              <option value="Ink & Materials">Ink &amp; Materials</option>
+              <option value="Maintenance & Board Repair">Maintenance &amp; Board Repair</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="description">Description / Specs *</label>
+            <textarea id="description" name="description" placeholder="Tell us the machine model, print head type, ink/material specs, or repair issue..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-wa" onclick="sendWhatsApp()">Send Specs via WhatsApp</button>
+            <button type="submit" class="btn btn-red">Send Specs via Email</button>
+          </div>
+          <div id="formStatus" class="form-status"></div>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="logo">
-          <span class="logo-dragon">Dragon</span> <span class="logo-solutions">Solutions</span>
-        </div>
-        <p class="footer-desc" data-i18n="footer_desc">Regional supplier of large format digital printers, plotters, CO2 lasers, CNC routers, and advertising materials.</p>
-      </div>
-      <div>
-        <h4 data-i18n="footer_products">PRODUCTS</h4>
-        <ul>
-          <li><a href="#digital-printers" data-i18n="cat_printers_title">Digital Printers</a></li>
-          <li><a href="#plotters" data-i18n="cat_plotters_title">Plotters</a></li>
-          <li><a href="#co2-lasers" data-i18n="cat_lasers_title">CO2 Lasers</a></li>
-          <li><a href="#cnc-routers" data-i18n="cat_cnc_title">CNC Routers</a></li>
-          <li><a href="#ink-materials" data-i18n="cat_inks_title">Ink &amp; Materials</a></li>
-          <li><a href="#spare-parts-maintenance" data-i18n="cat_service_title">Spare Parts &amp; Maintenance</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 data-i18n="footer_company">COMPANY</h4>
-        <ul>
-          <li><a href="#why-us" data-i18n="footer_about">About Us</a></li>
-          <li><a href="#quote" data-i18n="nav_contact">Contact</a></li>
-          <li><a href="#quote" data-i18n="hero_quote">Request a Quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 data-i18n="footer_offices">REGIONAL OFFICES</h4>
-        <p class="footer-meta" data-i18n="footer_locations">Multiple Locations Across the Region</p>
-        <p class="footer-contact">info@dragonsolutions.org</p>
-        <p class="footer-meta" data-i18n="footer_wa_label">WhatsApp Direct</p>
-        <p class="footer-contact"><a href="https://wa.me/9613005223?text=Hello%20Dragon%20Solutions%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer">+961 3 005 223</a></p>
-      </div>
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/dragonsolutionslb/" target="_blank" rel="noopener">Instagram (@dragonsolutionslb)</a>
+      <a href="https://wa.me/9613005223" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:Info@dragonsolutions.org">Email</a>
     </div>
-    <!-- Contact Information -->
-    <section id="contact-info" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag" data-i18n="contact_tag">GET IN TOUCH</span>
-          <h2 data-i18n="contact_heading">Contact Information</h2>
-        </div>
-
-        <div class="contact-cards">
-          <div class="contact-card">
-            <span class="contact-label" data-i18n="contact_phone_label">PHONE</span>
-            <a href="tel:+9613005223" class="contact-value">+961 3 005 223</a>
-          </div>
-
-          <div class="contact-card">
-            <span class="contact-label" data-i18n="contact_email_label">EMAIL</span>
-            <a href="mailto:info@dragonsolutions.org" class="contact-value">info@dragonsolutions.org</a>
-          </div>
-
-          <div class="contact-card">
-            <span class="contact-label" data-i18n="contact_location_label">LOCATION</span>
-            <span class="contact-value" data-i18n="contact_location_val">Lebanon</span>
-          </div>
-
-          <div class="contact-card">
-            <span class="contact-label" data-i18n="contact_hours_label">BUSINESS HOURS</span>
-            <span class="contact-value" data-i18n="contact_hours_val">Mon–Fri 9:00 AM–6:00 PM, Sat Half Day</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    &copy; 2027 Dragon Solutions S.A.R.L. &mdash; dragonsolutions.org
   </footer>
 
-  <script src="js/main.js"></script>
+  <script>
+    const WHATSAPP_NUMBER = "9613005223";
+    const TARGET_EMAIL = "Info@dragonsolutions.org";
+
+    function selectCatalogue(value) {
+      const sel = document.getElementById("catalogue");
+      if (sel) sel.value = value;
+    }
+
+    function getFormData() {
+      return {
+        name: document.getElementById("name").value.trim(),
+        company: document.getElementById("company").value.trim() || "N/A",
+        catalogue: document.getElementById("catalogue").value,
+        description: document.getElementById("description").value.trim()
+      };
+    }
+
+    function sendWhatsApp() {
+      const d = getFormData();
+      const status = document.getElementById("formStatus");
+      if (!d.name || !d.description) {
+        status.style.color = "#f87171";
+        status.textContent = "Please enter your Name and Description first.";
+        return;
+      }
+      const msg =
+        `Hello Dragon Solutions,
+` +
+        `Name: ${d.name}
+` +
+        `Company: ${d.company}
+` +
+        `Catalogue: ${d.catalogue}
+` +
+        `Specs / Description: ${d.description}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+      status.style.color = "#4ade80";
+      status.textContent = "WhatsApp opened with your specs ready to send.";
+    }
+
+    async function sendEmail(e) {
+      e.preventDefault();
+      const d = getFormData();
+      const status = document.getElementById("formStatus");
+      status.style.color = "#9ca3af";
+      status.textContent = "Sending...";
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            Name: d.name,
+            Company: d.company,
+            Catalogue: d.catalogue,
+            Description: d.description,
+            _subject: `Direct Inquiry: ${d.catalogue} - ${d.name}`
+          })
+        });
+
+        if (res.ok) {
+          status.style.color = "#4ade80";
+          status.textContent = "Sent directly to Info@dragonsolutions.org!";
+          document.getElementById("inquiryForm").reset();
+        } else {
+          throw new Error("Submit failed");
+        }
+      } catch (err) {
+        const subject = `Direct Inquiry: ${d.catalogue} - ${d.name}`;
+        const body =
+          `Name: ${d.name}
+` +
+          `Company: ${d.company}
+` +
+          `Catalogue: ${d.catalogue}
+
+` +
+          `Description:
+${d.description}`;
+        window.location.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.style.color = "#fbbf24";
+        status.textContent = "Opened your email app to send the message.";
+      }
+      return false;
+    }
+  </script>
 </body>
 </html>
