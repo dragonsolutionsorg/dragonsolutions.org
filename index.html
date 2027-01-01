@@ -252,7 +252,62 @@
     }
     .section-head p {
       color: var(--muted);
-      max-width: 640px;
+      max-width: 680px;
+    }
+
+    /* About Section */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .about-copy h3 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .about-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .about-stat strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .about-stat span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .about-media {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f1116;
+    }
+    .about-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
     }
 
     /* Grid */
@@ -304,6 +359,43 @@
       text-decoration: none;
     }
     .card-link:hover { text-decoration: underline; }
+
+    /* Gallery Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--red); }
+    .filter-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .badge-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fca5a5;
+      background: rgba(214, 40, 40, 0.14);
+      border: 1px solid rgba(214, 40, 40, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
 
     /* Direct Inquiry */
     .inquiry-box {
@@ -398,6 +490,10 @@
     }
     .footer-links a:hover { color: var(--red); }
 
+    @media (max-width: 900px) {
+      .about-box { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
     @media (max-width: 860px) {
       .inquiry-box { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
@@ -426,7 +522,9 @@
         </div>
       </a>
       <nav>
+        <a href="#about" data-i18n="navAbout">About</a>
         <a href="#products" data-i18n="navProducts">Products</a>
+        <a href="#catalog-gallery" data-i18n="navGallery">Stock &amp; Parts</a>
         <a href="#inquiry" data-i18n="navInquiry">Direct Inquiry</a>
         <a href="https://www.instagram.com/dragonsolutionslb/" target="_blank" rel="noopener" data-i18n="navInsta">Instagram</a>
         <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -451,7 +549,7 @@
         </p>
         <div class="hero-actions">
           <a href="#products" class="btn btn-red" data-i18n="heroExplore">Explore Products &rarr;</a>
-          <a href="#inquiry" class="btn btn-outline" data-i18n="navInquiry">Direct Inquiry</a>
+          <a href="#about" class="btn btn-outline" data-i18n="navAbout">About</a>
         </div>
         <div class="pills">
           <a href="#products" class="pill" data-i18n="catPrinters">Digital Printers</a>
@@ -464,6 +562,44 @@
         </div>
       </div>
     </div>
+
+    <section id="about">
+      <div class="section-head">
+        <h2 data-i18n="aboutTitle">About Dragon Solutions</h2>
+        <p data-i18n="aboutSub">Machinery supply, consumables, and hands-on technical maintenance built to grow with your production floor.</p>
+      </div>
+
+      <div class="about-box">
+        <div class="about-copy">
+          <h3 data-i18n="companyLegal">Dragon Solutions S.A.R.L.</h3>
+          <p data-i18n="aboutP1">
+            We supply commercial print shops, signage studios, and fabrication workshops with large-format
+            digital printers, vinyl plotters, CO2 laser systems, CNC routers, original print heads, inks, and media rolls.
+          </p>
+          <p data-i18n="aboutP2">
+            Beyond sales, our team specializes in machine servicing, diagnostics, and electronic board repair —
+            and this catalog is structured to add new models and stock items as shipments arrive.
+          </p>
+          <div class="about-stats">
+            <div class="about-stat">
+              <strong data-i18n="stat1Title">Equipment &amp; Setup</strong>
+              <span data-i18n="stat1Desc">Printers, lasers, CNC &amp; plotters</span>
+            </div>
+            <div class="about-stat">
+              <strong data-i18n="stat2Title">Service &amp; Boards</strong>
+              <span data-i18n="stat2Desc">Maintenance &amp; head support</span>
+            </div>
+            <div class="about-stat">
+              <strong data-i18n="stat3Title">Expanding Catalog</strong>
+              <span data-i18n="stat3Desc">Ready for new arrivals</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-media">
+          <img src="images/showroom-floor.jpg" alt="Dragon Solutions showroom floor" />
+        </div>
+      </div>
+    </section>
 
     <section id="products">
       <div class="section-head">
@@ -537,6 +673,63 @@
       </div>
     </section>
 
+    <section id="catalog-gallery">
+      <div class="section-head">
+        <h2 data-i18n="galleryTitle">Inks, Materials &amp; Spare Parts</h2>
+        <p data-i18n="gallerySub">Filter warehouse views for inks, roll materials, spare parts, and showroom stock.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Gallery filters">
+        <button type="button" class="filter-btn active" data-filter="all" onclick="filterGallery('all')" data-i18n="filterAll">All</button>
+        <button type="button" class="filter-btn" data-filter="inks" onclick="filterGallery('inks')" data-i18n="filterInks">Inks</button>
+        <button type="button" class="filter-btn" data-filter="materials" onclick="filterGallery('materials')" data-i18n="filterMaterials">Materials</button>
+        <button type="button" class="filter-btn" data-filter="parts" onclick="filterGallery('parts')" data-i18n="filterParts">Spare Parts</button>
+        <button type="button" class="filter-btn" data-filter="showroom" onclick="filterGallery('showroom')" data-i18n="filterShowroom">Showroom</button>
+      </div>
+
+      <div class="grid" id="galleryGrid">
+        <article class="card" data-category="inks">
+          <img src="images/ink-catalog.png" alt="UV, Eco-Solvent, Sublimation and Solvent Ink catalog" />
+          <div class="card-body">
+            <span class="badge-tag" data-i18n="badgeInks">INKS</span>
+            <h3 data-i18n="galInkTitle">UV, Eco-Solvent, Sublimation &amp; Solvent</h3>
+            <p data-i18n="galInkDesc">Production-ready CMYK and white formulations for consistent output.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Ink & Materials')" data-i18n="reqSpecs">Request specs &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="materials">
+          <img src="images/materials-catalog.jpg" alt="Vinyl, stickers, mesh, flex and backlit catalog" />
+          <div class="card-body">
+            <span class="badge-tag" data-i18n="badgeMaterials">MATERIALS</span>
+            <h3 data-i18n="galMatTitle">Vinyl, Stickers, Mesh, Flex &amp; Backlit</h3>
+            <p data-i18n="galMatDesc">Signage rolls stocked for banners, wraps, lightboxes, and one-way vision.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Ink & Materials')" data-i18n="reqSpecs">Request specs &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="parts">
+          <img src="images/spare-parts.jpg" alt="Electronic boards, print heads, sub-tanks and cables" />
+          <div class="card-body">
+            <span class="badge-tag" data-i18n="badgeParts">SPARE PARTS</span>
+            <h3 data-i18n="galPartsTitle">Boards, Print Heads &amp; Ink Systems</h3>
+            <p data-i18n="galPartsDesc">Electronic boards, print heads, sub-tanks, cables, and mechanical parts.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Maintenance & Board Repair')" data-i18n="reqService">Request service &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="showroom">
+          <img src="images/showroom-floor.jpg" alt="Showroom floor with printers, lasers, CNC routers and plotters" />
+          <div class="card-body">
+            <span class="badge-tag" data-i18n="badgeShowroom">SHOWROOM</span>
+            <h3 data-i18n="galShowTitle">Printers, Lasers, CNC &amp; Plotters</h3>
+            <p data-i18n="galShowDesc">Equipment lineup ready for upcoming shipments and custom quotes.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Other')" data-i18n="reqSpecs">Request specs &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="inquiry">
       <div class="section-head">
         <h2 data-i18n="navInquiry">Direct Inquiry</h2>
@@ -592,6 +785,7 @@
 
   <footer>
     <div class="footer-links">
+      <a href="#about" data-i18n="navAbout">About</a>
       <a href="https://www.instagram.com/dragonsolutionslb/" target="_blank" rel="noopener" data-i18n="footerInsta">Instagram (@dragonsolutionslb)</a>
       <a href="https://wa.me/9613005223" target="_blank" rel="noopener" data-i18n="lblWaShort">WhatsApp</a>
       <a href="mailto:Info@dragonsolutions.org" data-i18n="lblEmailShort">Email</a>
@@ -609,7 +803,9 @@
         title: "Dragon Solutions — Machinery & Printing Supplies",
         brandName: "Dragon Solutions",
         brandSub: "Machinery & Printing Supplies",
+        navAbout: "About",
         navProducts: "Products",
+        navGallery: "Stock & Parts",
         navInquiry: "Direct Inquiry",
         navInsta: "Instagram",
         ctaQuote: "Request a Quote",
@@ -617,6 +813,16 @@
         heroTitle: "Power Your Print Business",
         heroDesc: "Large-format digital printers, plotters, CO2 lasers, CNC routers, print heads, inks & printing materials — plus technical maintenance and electronic board repair.",
         heroExplore: "Explore Products →",
+        aboutTitle: "About Dragon Solutions",
+        aboutSub: "Machinery supply, consumables, and hands-on technical maintenance built to grow with your production floor.",
+        aboutP1: "We supply commercial print shops, signage studios, and fabrication workshops with large-format digital printers, vinyl plotters, CO2 laser systems, CNC routers, original print heads, inks, and media rolls.",
+        aboutP2: "Beyond sales, our team specializes in machine servicing, diagnostics, and electronic board repair — and this catalog is structured to add new models and stock items as shipments arrive.",
+        stat1Title: "Equipment & Setup",
+        stat1Desc: "Printers, lasers, CNC & plotters",
+        stat2Title: "Service & Boards",
+        stat2Desc: "Maintenance & head support",
+        stat3Title: "Expanding Catalog",
+        stat3Desc: "Ready for new arrivals",
         catPrinters: "Digital Printers",
         catPlotters: "Plotters",
         catLasers: "CO2 Lasers",
@@ -634,6 +840,25 @@
         descHeads: "Original industrial print heads and spare assemblies for wide-format digital printing machines.",
         descInk: "UV, eco-solvent, solvent, and sublimation inks alongside vinyl, flex, backlit, frontlit, mesh, and color vinyl rolls.",
         descRepair: "Specialized machine servicing, troubleshooting, and electronic board repair to keep your production running.",
+        galleryTitle: "Inks, Materials & Spare Parts",
+        gallerySub: "Filter warehouse views for inks, roll materials, spare parts, and showroom stock.",
+        filterAll: "All",
+        filterInks: "Inks",
+        filterMaterials: "Materials",
+        filterParts: "Spare Parts",
+        filterShowroom: "Showroom",
+        badgeInks: "INKS",
+        badgeMaterials: "MATERIALS",
+        badgeParts: "SPARE PARTS",
+        badgeShowroom: "SHOWROOM",
+        galInkTitle: "UV, Eco-Solvent, Sublimation & Solvent",
+        galInkDesc: "Production-ready CMYK and white formulations for consistent output.",
+        galMatTitle: "Vinyl, Stickers, Mesh, Flex & Backlit",
+        galMatDesc: "Signage rolls stocked for banners, wraps, lightboxes, and one-way vision.",
+        galPartsTitle: "Boards, Print Heads & Ink Systems",
+        galPartsDesc: "Electronic boards, print heads, sub-tanks, cables, and mechanical parts.",
+        galShowTitle: "Printers, Lasers, CNC & Plotters",
+        galShowDesc: "Equipment lineup ready for upcoming shipments and custom quotes.",
         reqSpecs: "Request specs →",
         reqService: "Request service →",
         companyLegal: "Dragon Solutions S.A.R.L.",
@@ -666,7 +891,9 @@
         title: "دراغون سوليوشنز — ماكينات ومستلزمات الطباعة",
         brandName: "دراغون سوليوشنز",
         brandSub: "ماكينات ومستلزمات الطباعة",
+        navAbout: "من نحن",
         navProducts: "المنتجات",
+        navGallery: "المخزون والقطع",
         navInquiry: "استفسار مباشر",
         navInsta: "إنستغرام",
         ctaQuote: "اطلب عرض سعر",
@@ -674,6 +901,16 @@
         heroTitle: "طوّر أعمال الطباعة لديك",
         heroDesc: "طابعات رقمية كبيرة القياس، بلوتر قص، ليزر CO2، راوتر CNC، رؤوس طباعة، أحبار ومواد طباعة — بالإضافة إلى الصيانة الفنية وإصلاح البوردات الإلكترونية.",
         heroExplore: "استعرض المنتجات ←",
+        aboutTitle: "عن دراغون سوليوشنز",
+        aboutSub: "توريد ماكينات ومستلزمات مع صيانة فنية مباشرة قابلة للتوسع مع نمو الإنتاج.",
+        aboutP1: "نزوّد المطابع، شركات اللوحات الإعلانية، وورش التصنيع بطابعات القياس الكبير، بلوتر القص، ماكينات ليزر CO2، راوتر CNC، رؤوس الطباعة الأصلية، الأحبار، ورولات المواد.",
+        aboutP2: "إلى جانب المبيعات، نركّز على الصيانة الفنية، تشخيص الأعطال، وإصلاح البوردات الإلكترونية — وهيكلة الموقع جاهزة لإضافة الموديلات الجديدة فور وصول الشحنات.",
+        stat1Title: "معدات وتشغيل",
+        stat1Desc: "طابعات، ليزر، CNC وبلوتر",
+        stat2Title: "صيانة وبوردات",
+        stat2Desc: "دعم فني وهيدات",
+        stat3Title: "كتالوج متوسع",
+        stat3Desc: "جاهز للدفعات الجديدة",
         catPrinters: "طابعات رقمية",
         catPlotters: "بلوتر قص",
         catLasers: "ليزر CO2",
@@ -691,6 +928,25 @@
         descHeads: "رؤوس طباعة صناعية أصلية وقطع بديلة لطابعات القياس الكبير.",
         descInk: "أحبار UV وإيكو سولفنت وسولفنت وسابليميشن مع رولات فينيل، فليكس، باكليت، فرونتليت، ميش، وفينيل ملون.",
         descRepair: "صيانة متخصصة، تشخيص أعطال، وإصلاح بوردات إلكترونية لاستمرارية الإنتاج.",
+        galleryTitle: "الأحبار، المواد وقطع الغيار",
+        gallerySub: "فلترة سريعة لرفوف الأحبار، رولات المواد، قطع الغيار، وصالة العرض.",
+        filterAll: "الكل",
+        filterInks: "الأحبار",
+        filterMaterials: "المواد",
+        filterParts: "قطع الغيار",
+        filterShowroom: "صالة العرض",
+        badgeInks: "أحبار",
+        badgeMaterials: "مواد",
+        badgeParts: "قطع غيار",
+        badgeShowroom: "صالة العرض",
+        galInkTitle: "UV، إيكو سولفنت، سابليميشن وسولفنت",
+        galInkDesc: "تركيبات CMYK والأبيض جاهزة للإنتاج وثبات الألوان.",
+        galMatTitle: "فينيل، ستيكرز، ميش، فليكس وباكليت",
+        galMatDesc: "رولات جاهزة للبانرات، التغليف، اللايت بوكس، وواجهة One Way Vision.",
+        galPartsTitle: "بوردات، رؤوس طباعة وأنظمة أحبار",
+        galPartsDesc: "بوردات إلكترونية، رؤوس طباعة، خزانات فرعية، كابلات، وقطع ميكانيكية.",
+        galShowTitle: "طابعات، ليزر، CNC وبلوتر",
+        galShowDesc: "تشكيلة معدات جاهزة للشحنات القادمة وطلب عروض الأسعار.",
         reqSpecs: "اطلب المواصفات ←",
         reqService: "اطلب خدمة صيانة ←",
         companyLegal: "Dragon Solutions S.A.R.L.",
@@ -741,6 +997,16 @@
 
       document.getElementById("btn-en").classList.toggle("active", currentLang === "en");
       document.getElementById("btn-ar").classList.toggle("active", currentLang === "ar");
+    }
+
+    function filterGallery(category) {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-filter") === category);
+      });
+      document.querySelectorAll("#galleryGrid .card").forEach((card) => {
+        const match = category === "all" || card.getAttribute("data-category") === category;
+        card.style.display = match ? "" : "none";
+      });
     }
 
     function selectCatalogue(value) {
