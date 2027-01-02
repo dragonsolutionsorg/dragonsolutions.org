@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.dragonsolutions.org/sitemap.xml
+Sitemap: https://dragonsolutions.org/sitemap.xml
