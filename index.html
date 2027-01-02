@@ -397,6 +397,69 @@
       align-self: flex-start;
     }
 
+    /* ICC Profiles Downloads */
+    .icc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .icc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .icc-item:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+    .icc-item h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .icc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .icc-meta span {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    .icc-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .icc-note {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .icc-note code {
+      color: #fca5a5;
+      background: rgba(214, 40, 40, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+    }
+
     /* Direct Inquiry */
     .inquiry-box {
       background: var(--surface);
@@ -503,8 +566,8 @@
       .hero-overlay {
         background: linear-gradient(
           180deg,
-          rgba(11, 12, 16, 0.88) 0%,
-          rgba(11, 12, 16, 0.94) 100%
+          rgba(11, 12, 16, 0.45) 0%,
+          rgba(11, 12, 16, 0.65) 100%
         );
       }
     }
@@ -525,6 +588,7 @@
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#products" data-i18n="navProducts">Products</a>
         <a href="#catalog-gallery" data-i18n="navGallery">Stock &amp; Parts</a>
+        <a href="#icc-downloads" data-i18n="navIcc">ICC Profiles</a>
         <a href="#inquiry" data-i18n="navInquiry">Direct Inquiry</a>
         <a href="https://www.instagram.com/dragonsolutionslb/" target="_blank" rel="noopener" data-i18n="navInsta">Instagram</a>
         <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -559,6 +623,8 @@
           <a href="#products" class="pill" data-i18n="catHeads">Print Heads</a>
           <a href="#products" class="pill" data-i18n="catInk">Ink &amp; Materials</a>
           <a href="#products" class="pill" data-i18n="catRepair">Maintenance &amp; Repair</a>
+          <a href="#products" class="pill" data-i18n="catHeadMaint">Head Maintenance</a>
+          <a href="#products" class="pill" data-i18n="catIcc">ICC Profiles</a>
         </div>
       </div>
     </div>
@@ -604,7 +670,7 @@
     <section id="products">
       <div class="section-head">
         <h2 data-i18n="productsTitle">Industrial Machines &amp; Supplies</h2>
-        <p data-i18n="productsSub">Complete hardware, consumables, spare parts, and board-level repair services.</p>
+        <p data-i18n="productsSub">Complete hardware, consumables, spare parts, board-level repair, and ICC color profiling.</p>
       </div>
 
       <div class="grid">
@@ -663,11 +729,29 @@
         </article>
 
         <article class="card">
-          <img src="images/maintenance-repair.jpg" alt="Maintenance & Board Repair" />
+          <img src="images/maintenance-repair.jpg" alt="Electronic Board Repair" />
           <div class="card-body">
             <h3 data-i18n="catRepair">Maintenance &amp; Board Repair</h3>
             <p data-i18n="descRepair">Specialized machine servicing, troubleshooting, and electronic board repair to keep your production running.</p>
             <a href="#inquiry" class="card-link" onclick="selectCatalogue('Maintenance & Board Repair')" data-i18n="reqService">Request service &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/head-maintenance.jpg" alt="Print Head Replacement & On-Site Maintenance" />
+          <div class="card-body">
+            <h3 data-i18n="catHeadMaint">Print Head &amp; On-Site Maintenance</h3>
+            <p data-i18n="descHeadMaint">Professional print head installation, alignment, calibration, and hands-on machine servicing at your facility.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Print Head & On-Site Maintenance')" data-i18n="reqService">Request service &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/icc-profiling.jpg" alt="Color Profiling & Integrated ICC Profiles" />
+          <div class="card-body">
+            <h3 data-i18n="catIcc">Color Profiling &amp; ICC Profiles</h3>
+            <p data-i18n="descIcc">Custom integrated ICC profiles and color calibration tailored to your printer, print heads, inks, and media rolls for accurate color matching.</p>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Color Profiling & ICC Profiles')" data-i18n="reqProfile">Request ICC profile &rarr;</a>
           </div>
         </article>
       </div>
@@ -730,6 +814,59 @@
       </div>
     </section>
 
+    <section id="icc-downloads">
+      <div class="section-head">
+        <h2 data-i18n="iccDlTitle">ICC Profiles Downloads</h2>
+        <p data-i18n="iccDlSub">Download verified ICC color profiles for your printer, print head, ink, and media combination.</p>
+      </div>
+
+      <div class="icc-list">
+        <article class="icc-item">
+          <span class="badge-tag" data-i18n="iccBadgeSample">READY TO UPLOAD</span>
+          <h3 data-i18n="iccItem1Title">Eco-Solvent — Vinyl Roll (Sample)</h3>
+          <div class="icc-meta">
+            <span>I3200 / DX5</span>
+            <span>CMYK</span>
+            <span>720×1440 dpi</span>
+          </div>
+          <div class="icc-actions">
+            <a href="icc-profiles/sample-eco-solvent-vinyl.icc" download class="btn btn-red" data-i18n="iccBtnDl">Download ICC &darr;</a>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Color Profiling & ICC Profiles')" data-i18n="iccBtnCustom">Need custom?</a>
+          </div>
+        </article>
+
+        <article class="icc-item">
+          <span class="badge-tag" data-i18n="iccBadgeSample">READY TO UPLOAD</span>
+          <h3 data-i18n="iccItem2Title">UV Roll / Flatbed — Standard (Sample)</h3>
+          <div class="icc-meta">
+            <span>UV LED</span>
+            <span>CMYK + W</span>
+            <span>6 Pass</span>
+          </div>
+          <div class="icc-actions">
+            <a href="icc-profiles/sample-uv-standard.icc" download class="btn btn-red" data-i18n="iccBtnDl">Download ICC &darr;</a>
+            <a href="#inquiry" class="card-link" onclick="selectCatalogue('Color Profiling & ICC Profiles')" data-i18n="iccBtnCustom">Need custom?</a>
+          </div>
+        </article>
+
+        <article class="icc-item">
+          <span class="badge-tag" data-i18n="iccBadgeCustom">CUSTOM</span>
+          <h3 data-i18n="iccItem3Title">Custom ICC Profile Calibration</h3>
+          <div class="icc-meta">
+            <span data-i18n="iccMetaAnyPrinter">Any Wide-Format Printer</span>
+            <span data-i18n="iccMetaAnyInk">All Ink Types</span>
+          </div>
+          <div class="icc-actions">
+            <a href="#inquiry" class="btn btn-outline" onclick="selectCatalogue('Color Profiling & ICC Profiles')" data-i18n="reqProfile">Request ICC profile &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="icc-note" data-i18n="iccUploadHint">
+        To add a new profile: upload your .icc or .icm file into the icc-profiles/ folder on GitHub and link its filename here.
+      </div>
+    </section>
+
     <section id="inquiry">
       <div class="section-head">
         <h2 data-i18n="navInquiry">Direct Inquiry</h2>
@@ -765,6 +902,8 @@
               <option value="Print Heads" data-i18n="catHeads">Print Heads</option>
               <option value="Ink & Materials" data-i18n="catInk">Ink &amp; Materials</option>
               <option value="Maintenance & Board Repair" data-i18n="catRepair">Maintenance &amp; Board Repair</option>
+              <option value="Print Head & On-Site Maintenance" data-i18n="catHeadMaint">Print Head &amp; On-Site Maintenance</option>
+              <option value="Color Profiling & ICC Profiles" data-i18n="catIcc">Color Profiling &amp; ICC Profiles</option>
               <option value="Other" data-i18n="catOther">Other</option>
             </select>
           </div>
@@ -806,6 +945,7 @@
         navAbout: "About",
         navProducts: "Products",
         navGallery: "Stock & Parts",
+        navIcc: "ICC Profiles",
         navInquiry: "Direct Inquiry",
         navInsta: "Instagram",
         ctaQuote: "Request a Quote",
@@ -830,6 +970,8 @@
         catHeads: "Print Heads",
         catInk: "Ink & Materials",
         catRepair: "Maintenance & Board Repair",
+        catHeadMaint: "Print Head & On-Site Maintenance",
+        catIcc: "Color Profiling & ICC Profiles",
         catOther: "Other",
         productsTitle: "Industrial Machines & Supplies",
         productsSub: "Complete hardware, consumables, spare parts, and board-level repair services.",
@@ -840,6 +982,8 @@
         descHeads: "Original industrial print heads and spare assemblies for wide-format digital printing machines.",
         descInk: "UV, eco-solvent, solvent, and sublimation inks alongside vinyl, flex, backlit, frontlit, mesh, and color vinyl rolls.",
         descRepair: "Specialized machine servicing, troubleshooting, and electronic board repair to keep your production running.",
+        descHeadMaint: "Professional print head installation, alignment, calibration, and hands-on machine servicing at your facility.",
+        descIcc: "Custom integrated ICC profiles and color calibration tailored to your printer, print heads, inks, and media rolls for accurate color matching.",
         galleryTitle: "Inks, Materials & Spare Parts",
         gallerySub: "Filter warehouse views for inks, roll materials, spare parts, and showroom stock.",
         filterAll: "All",
@@ -861,6 +1005,7 @@
         galShowDesc: "Equipment lineup ready for upcoming shipments and custom quotes.",
         reqSpecs: "Request specs →",
         reqService: "Request service →",
+        reqProfile: "Request ICC profile →",
         companyLegal: "Dragon Solutions S.A.R.L.",
         inquirySub: "Fill in your requirements and send specifications directly via WhatsApp or Email.",
         inquiryInfo: "Reach our sales and technical team directly for machine specs, pricing, spare parts, or repair bookings.",
@@ -880,6 +1025,18 @@
         phDesc: "Tell us the machine model, print head type, ink/material specs, or repair issue...",
         sendWa: "Send Specs via WhatsApp",
         sendEmail: "Send Specs via Email",
+        iccDlTitle: "ICC Profiles Downloads",
+        iccDlSub: "Download verified ICC color profiles for your printer, print head, ink, and media combination.",
+        iccBadgeSample: "READY TO UPLOAD",
+        iccBadgeCustom: "CUSTOM",
+        iccItem1Title: "Eco-Solvent — Vinyl Roll (Sample)",
+        iccItem2Title: "UV Roll / Flatbed — Standard (Sample)",
+        iccItem3Title: "Custom ICC Profile Calibration",
+        iccMetaAnyPrinter: "Any Wide-Format Printer",
+        iccMetaAnyInk: "All Ink Types",
+        iccBtnDl: "Download ICC ↓",
+        iccBtnCustom: "Need custom?",
+        iccUploadHint: "To add a new profile: upload your .icc or .icm file into the icc-profiles/ folder on GitHub and link its filename here.",
         copyright: "© 2027 Dragon Solutions S.A.R.L. — dragonsolutions.org",
         errMissing: "Please enter your Name and Description first.",
         waOpened: "WhatsApp opened with your specs ready to send.",
@@ -894,6 +1051,7 @@
         navAbout: "من نحن",
         navProducts: "المنتجات",
         navGallery: "المخزون والقطع",
+        navIcc: "بروفايلات ICC",
         navInquiry: "استفسار مباشر",
         navInsta: "إنستغرام",
         ctaQuote: "اطلب عرض سعر",
@@ -918,6 +1076,8 @@
         catHeads: "رؤوس طباعة",
         catInk: "أحبار ومواد",
         catRepair: "صيانة وإصلاح بوردات",
+        catHeadMaint: "تركيب رؤوس الطباعة والصيانة الميدانية",
+        catIcc: "تعديل الألوان وبروفايلات ICC",
         catOther: "أخرى",
         productsTitle: "الماكينات والمستلزمات الصناعية",
         productsSub: "أجهزة متكاملة، مواد استهلاكية، قطع غيار، وخدمات صيانة وإصلاح بوردات.",
@@ -928,6 +1088,8 @@
         descHeads: "رؤوس طباعة صناعية أصلية وقطع بديلة لطابعات القياس الكبير.",
         descInk: "أحبار UV وإيكو سولفنت وسولفنت وسابليميشن مع رولات فينيل، فليكس، باكليت، فرونتليت، ميش، وفينيل ملون.",
         descRepair: "صيانة متخصصة، تشخيص أعطال، وإصلاح بوردات إلكترونية لاستمرارية الإنتاج.",
+        descHeadMaint: "تركيب ومعايرة رؤوس الطباعة وصيانة الماكينات ميدانياً لضمان أفضل جودة طباعة واستمرارية الإنتاج.",
+        descIcc: "إنشاء بروفايلات ICC مدمجة ومعايرة ألوان دقيقة مخصصة لطابعتك ونوع الهيد والأحبار والمواد لضمان تطابق الألوان.",
         galleryTitle: "الأحبار، المواد وقطع الغيار",
         gallerySub: "فلترة سريعة لرفوف الأحبار، رولات المواد، قطع الغيار، وصالة العرض.",
         filterAll: "الكل",
@@ -949,6 +1111,7 @@
         galShowDesc: "تشكيلة معدات جاهزة للشحنات القادمة وطلب عروض الأسعار.",
         reqSpecs: "اطلب المواصفات ←",
         reqService: "اطلب خدمة صيانة ←",
+        reqProfile: "اطلب بروفايل ICC ←",
         companyLegal: "Dragon Solutions S.A.R.L.",
         inquirySub: "أدخل متطلباتك وأرسل المواصفات مباشرة عبر واتساب أو البريد الإلكتروني.",
         inquiryInfo: "تواصل مع فريق المبيعات والصيانة مباشرة لطلب المواصفات، الأسعار، قطع الغيار، أو حجز الصيانة.",
@@ -968,6 +1131,18 @@
         phDesc: "اذكر موديل الماكينة، نوع الهيد، مواصفات الحبر أو المواد، أو تفاصيل العطل...",
         sendWa: "إرسال المواصفات عبر واتساب",
         sendEmail: "إرسال المواصفات عبر البريد",
+        iccDlTitle: "تحميل بروفايلات ICC",
+        iccDlSub: "حمّل بروفايلات الألوان الجاهزة حسب نوع الطابعة والهيد والحبر والماتيريال.",
+        iccBadgeSample: "جاهز للرفع",
+        iccBadgeCustom: "مخصّص",
+        iccItem1Title: "إيكو سولفنت — رول فينيل (نموذج)",
+        iccItem2Title: "UV رول / فلات بيد — قياسي (نموذج)",
+        iccItem3Title: "معايرة وبروفايل ICC مخصّص",
+        iccMetaAnyPrinter: "أي طابعة قياس كبير",
+        iccMetaAnyInk: "جميع أنواع الأحبار",
+        iccBtnDl: "تحميل ICC ↓",
+        iccBtnCustom: "تريد بروفايل مخصّص؟",
+        iccUploadHint: "لإضافة بروفايل جديد: ارفع ملف .icc أو .icm داخل مجلد icc-profiles/ على GitHub واربط اسمه هنا.",
         copyright: "© 2027 Dragon Solutions S.A.R.L. — dragonsolutions.org",
         errMissing: "يرجى إدخال الاسم والوصف أولاً.",
         waOpened: "تم فتح واتساب مع المواصفات الجاهزة للإرسال.",
